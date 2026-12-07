@@ -15,7 +15,7 @@ validation flow, the item page's preview chip) reads the resulting record.
 1. In Churner, open the project's **Access** settings and mint a **preview
    token**. It is shown once — store it immediately as a repository secret,
    e.g. `CHURNER_PREVIEW_TOKEN`.
-2. Note the project key (`MC`, `TRK`, …).
+2. Note the project key (`ACME`, `TRK`, …).
 
 The preview token is not an API token and not a personal one. It reaches
 exactly one route for exactly one project, and re-minting it revokes the
@@ -26,7 +26,7 @@ previous one — which is how you rotate it.
 | Input | Required | Default | Meaning |
 |---|---|---|---|
 | `token` | yes | — | The project's preview token, from a repository secret. |
-| `project` | yes | — | Churner project key, e.g. `MC`. |
+| `project` | yes | — | Churner project key, e.g. `ACME`. |
 | `type` | yes | — | `building` \| `ready` \| `failed` \| `destroyed`. |
 | `pr` | on a non-PR event | the event's PR number | Pull-request number. Inferred from `github.event.pull_request.number`. |
 | `sha` | on a non-PR event | the event's head commit | Head commit the preview was built from, 7-64 hex chars. Inferred from `github.event.pull_request.head.sha`. |
@@ -104,7 +104,7 @@ jobs:
       - uses: churner-ai/report-preview@v1
         with:
           token: ${{ secrets.CHURNER_PREVIEW_TOKEN }}
-          project: MC
+          project: ACME
           type: building
 
       - id: deploy
@@ -124,7 +124,7 @@ jobs:
       - uses: churner-ai/report-preview@v1
         with:
           token: ${{ secrets.CHURNER_PREVIEW_TOKEN }}
-          project: MC
+          project: ACME
           type: ready
           url: ${{ steps.deploy.outputs.url }}
           health-path: /api/health
@@ -137,7 +137,7 @@ jobs:
         uses: churner-ai/report-preview@v1
         with:
           token: ${{ secrets.CHURNER_PREVIEW_TOKEN }}
-          project: MC
+          project: ACME
           type: failed
           error: Preview build failed — see the build log.
 
@@ -153,7 +153,7 @@ jobs:
         uses: churner-ai/report-preview@v1
         with:
           token: ${{ secrets.CHURNER_PREVIEW_TOKEN }}
-          project: MC
+          project: ACME
           type: destroyed
 ```
 
@@ -208,9 +208,8 @@ it.
 [churner monorepo](https://github.com/churner-ai/churner)**, under
 `github-actions/report-preview/`. The standalone `churner-ai/report-preview`
 repository exists only because `uses:` resolves against a repository; it is a
-published copy, produced by `scripts/release-report-preview.sh`, and a patch
-made there is overwritten by the next release without ever having run against
-the tests.
+published copy — Churner's production server publishes each new version and
+moves `v1` onto it — and a patch made there never runs against the tests.
 
 The tests live in the monorepo at `server/tests/report-preview-action.test.ts`
 and **execute this script**, against a Fastify stub of the tracker's events

@@ -30,7 +30,7 @@ inputs:
       one project.
     required: true
   project:
-    description: The Churner project key (e.g. `MC`).
+    description: The Churner project key (e.g. `ACME`).
     required: true
   type:
     description: One of `building`, `ready`, `failed`, `destroyed`.

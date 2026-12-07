@@ -167,7 +167,7 @@ assert_tracker_url() {
 # refused server-side with a sentence, and duplicating the check here would
 # mean two places to update when it changes.
 [ -n "$TOKEN" ] || die "input 'token' is required (the project's preview token)"
-[ -n "$PROJECT" ] || die "input 'project' is required (the Churner project key, e.g. MC)"
+[ -n "$PROJECT" ] || die "input 'project' is required (the Churner project key, e.g. ACME)"
 [ -n "$TYPE" ] || die "input 'type' is required (building | ready | failed | destroyed)"
 [ -n "$PR" ] || die "input 'pr' is required (the pull-request number)"
 [ -n "$SHA" ] || die "input 'sha' is required (the head commit the preview was built from)"
